@@ -13,7 +13,7 @@ For the demo, three repos live in one folder. In real life each is its own repo:
 | `sdk-tests/` | test specs (not shipped) | feature files, levels, boundaries, compatibility matrix, CI scripts | jar (Android), Swift package (iOS) |
 | `sdk-android/` | Android SDK (shipped) | SDK code + step definitions (Java, Cucumber) | — |
 | `sdk-ios/` | iOS SDK (shipped) | SDK code + step definitions (Swift, XCTest) | — |
-| `docs/` | — | presentation: my draft and the final version (the assignment sheet is intentionally not included) | — |
+| `assignment/` | — | presentation: my draft and the final version (the assignment sheet is intentionally not included) | — |
 
 ## The scenario
 
