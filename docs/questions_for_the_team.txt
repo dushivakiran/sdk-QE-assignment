@@ -1,0 +1,13 @@
+Questions for the team before implementing the full solution
+
+1. As this is a bank, how long does it usually take to get access to tools, test devices and test environments? Are cloud device farms allowed?
+
+2. Are the project milestones already planned, or will they be planned later? Is there a fixed deadline for the launch?
+
+3. How often do security updates force a new version? Do those updates follow the normal release cycle, or are they released straight away?
+
+4. I understand the team works in two-week sprints. How often is the SDK actually released: every sprint, monthly or quarterly?
+
+5. Since I would be the first QA, what do the developers test today? Is there a CI pipeline, and are there any test cases or acceptance criteria I can start from?
+
+6. Will the developers write and maintain the unit tests, so that I can focus on the test strategy and the higher-level tests?
