@@ -37,3 +37,6 @@ local.properties
 .swiftpm/
 .kotlin/
 .idea/
+
+### Not published: the company's assignment sheet ###
+docs/Mobile_SDK_Quality_Engineering_-_Candidate_Assignment.pdf
