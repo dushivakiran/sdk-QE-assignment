@@ -1,0 +1,86 @@
+# Test levels for the SDK.
+# Each level adds one more real piece; everything else is mocked.
+# trigger: pr | merge | nightly | rc (release candidate)
+# gate:    blocking  = a failure stops the merge or release
+#          reporting = a failure is triaged but never blocks
+# flaky:   a flaky test is quarantined and ticketed, not retried until green
+# parity:  L3-L5 scenarios are shared .feature specs, run natively on both platforms
+# consuming apps: owned and tested by their own teams; we give them the rc early,
+#                 release notes and the compatibility matrix
+
+levels:
+  - id: L1
+    name: Unit
+    scope: code inside one module
+    mocked: everything outside the class under test
+    runs: host
+    tools:
+      android: JUnit
+      ios: XCTest
+    trigger: [pr]
+    gate: blocking
+    owner: dev team
+    execution: native
+
+  - id: L2
+    name: Contract
+    scope: one module as a black box through its public interface
+    mocked: upstream and downstream, built from shared contract files
+    runs: host
+    tools:
+      android: JUnit
+      ios: XCTest
+    trigger: [pr]
+    gate: blocking
+    owner: dev team (QA designs and reviews test cases)
+    execution: native
+
+  - id: L3
+    name: SDK core
+    scope: the SDK as a black box through its public API (own modules only)
+    mocked: shared modules from other teams and backend
+    runs: host (Android JVM) / simulator (iOS)
+    tools:
+      android: Robolectric
+      ios: XCTest
+    trigger: [merge]
+    gate: blocking
+    owner: QA
+    execution: native
+
+  - id: L4
+    name: Module integration
+    scope: SDK with real shared modules at versions from the compatibility matrix (current and next)
+    mocked: backend
+    runs: real device, inside a test app
+    tools:
+      android: instrumented tests (AndroidJUnitRunner)
+      ios: XCTest in a test host app
+    trigger: [merge, shared module release, rc]
+    gate: blocking
+    owner: QA
+    execution: native
+
+  - id: L5
+    name: App integration
+    scope: the new app with the SDK and required shared modules
+    mocked: backend
+    runs: real device
+    tools:
+      both: Appium
+    trigger: [nightly, rc]
+    gate: blocking on rc, reporting on nightly
+    owner: QA
+    execution: cross-platform
+
+  - id: L6
+    name: E2E
+    scope: the new app against the real backend (a few critical journeys)
+    mocked: nothing
+    runs: real device
+    tools:
+      both: Appium
+    trigger: [nightly, rc]
+    gate: reporting (every failure triaged before rc sign-off)
+    owner: QA
+    execution: cross-platform

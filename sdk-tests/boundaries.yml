@@ -1,0 +1,32 @@
+# Connections between two parts, and the levels that test them.
+# levels: first with one side mocked, last with both sides real.
+# The backend reaches the SDK only through the app.
+
+boundaries:
+  - id: B1
+    name: App to SDK
+    levels: [L3, L5]
+
+  - id: B2
+    name: SDK to app
+    levels: [L3, L5]
+
+  - id: B3
+    name: SDK module to SDK module
+    levels: [L2, L3]
+
+  - id: B4
+    name: SDK to shared module
+    levels: [L3, L4]
+
+  - id: B5
+    name: SDK to platform OS
+    levels: [L3, L4]
+
+  - id: B6
+    name: Backend to app
+    levels: [L5, L6]
+
+  - id: B7
+    name: SDK to backend (temporary session)
+    levels: [L3, L6]
