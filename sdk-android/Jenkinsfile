@@ -1,0 +1,39 @@
+// Sample pipeline for sdk-android, to show the stages only. The trigger decides which levels run.
+// In real life it differs: GitHub webhooks (PR, merge to main), a nightly cron and RC tags start the
+// builds and set the trigger automatically, in place of the TRIGGER parameter; level selection and
+// the device and publish tasks depend on the project's own setup.
+// Stages without a `when` (baseline, build, L1-L2) run on every trigger.
+pipeline {
+    agent { label 'android' }
+    parameters {
+        choice(name: 'TRIGGER', choices: ['pr', 'merge', 'nightly', 'rc'])
+    }
+    stages {
+        stage('Check baseline') {
+            steps { sh 'sdk-tests/scripts/check-baseline.sh android .' }
+        }
+        stage('Build') {
+            steps { sh './gradlew assembleDebug assembleRelease' }
+        }
+        stage('L1-L2 unit and contract') {
+            steps { sh './gradlew testDebugUnitTest -Plevels=L1,L2' }
+        }
+        stage('L3 SDK core') {
+            when { expression { params.TRIGGER != 'pr' } }
+            steps { sh './gradlew testDebugUnitTest -Plevels=L3' }
+        }
+        stage('L4 module integration on devices') {
+            when { expression { params.TRIGGER != 'pr' } }
+            steps { sh './gradlew connectedDebugAndroidTest' }
+        }
+        stage('Record compatibility') {
+            when { expression { params.TRIGGER in ['nightly', 'rc'] } }
+            steps { sh 'sdk-tests/scripts/record.sh android' }
+        }
+        stage('Promote release') {
+            when { expression { params.TRIGGER == 'rc' } }
+            input { message 'All levels green. Promote this RC to release?' }
+            steps { sh './gradlew publishReleasePublicationToMavenRepository' }
+        }
+    }
+}
